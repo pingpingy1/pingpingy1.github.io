@@ -70,3 +70,20 @@ footer {
 .about li {
     margin-bottom: 5px;
 }
+
+.toggle-projects {
+    margin-top: 10px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 0.9em;
+    color: #2563a8;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.toggle-projects:hover {
+    background: #f5f8fc;
+    border-color: #2563a8;
+}

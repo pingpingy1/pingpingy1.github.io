@@ -25,8 +25,7 @@
                 <ul>
                     <li>Programming languages and formal semantics</li>
                     <li>Quantum computation</li>
-                    <li>Compilation</li>
-                    <li>Program verification and copmilation</li>
+                    <li>Program verification and compilation</li>
                 </ul>
         </div>
     </div>
@@ -51,28 +50,73 @@
     <h4>KAIST</h4>
     <p><b>B.S. in Computer Science</b></p>
     <p>Mar. 2021 - Aug. 2027 (Expected)</p>
-    <p>Double major in Physics; Minor in Materials Science and Engineering</p>
+    <p>Double major in Physics | Minor in Materials Science and Engineering</p>
     <p>GPA: 4.10/4.30</p>
     <h4>Military Service</h4>
     <p>May 2024 - Nov. 2025</p>
-    <p>Signal Intelligence & Electronic Warfare Operator</p>
+    <p>Signal Intelligence/Electronic Warfare Operator</p>
 
     <h3>Selected Projects & Notes</h3>
-    <h4><a href="https://github.com/pingpingy1/Mathews-MathPhys-Sol">My Solutions for "Mathematical Methods of Physics (Second Edition)" by J. Mathews, R. L. Walker</a></h4>
-    <p>Have LLMs rendered textbook solutions obsolete? Time will tell...</p>
-    <h4><a href="https://github.com/pingpingy1/hydrogen">Hyperfocused Derivation of Hydrogen Energy Levels: From Scratch</a></h4>
-    <p>Just 5 pages from axioms to -13.6eV!</p>
-    <h4><a href="https://github.com/pingpingy1/bernoulli_numbers">Brief Introduction to Bernoulli Numbers</a></h4>
-    <p>From summing integer powers to generating functions.</p>
-    <h4><a href="https://github.com/pingpingy1/fem_study">FEM for effective-mass models</a></h4>
-    <p>Experimenting with triangulation and finite-element methods for effective-mass models</p>
-    <h4><a href="https://github.com/pingpingy1/topological_phases">A Summary of Kitaev and Laumann's <i>Topological Phases and Quantum Computation</i></a></h4>
-    <p>Supplementary material and thorough writeup of omitted details.</p>
-    <h4><a href="https://github.com/pingpingy1/lambda_eval">Lambda AST Encoding and Evaluation</a></h4>
-    <p>In lambda calculus itself! (Exploration of Mogensen-Scott encoding)</p>
-    <h4><a href="files/point_groups.html">Which crystallographic point group am I?</a></h4>
-    <p>Ever wondered that?</p>
+    <div class="projects" data-limit="5">
+        <div class="project">
+            <h4><a href="https://github.com/pingpingy1/topological_phases">A Summary of Kitaev and Laumann's <i>Topological Phases and Quantum Computation</i></a></h4>
+            <p>Supplementary material and thorough writeup of omitted details.</p>
+        </div>
+        <div class="project">
+            <h4><a href="https://github.com/pingpingy1/Mathews-MathPhys-Sol">My Solutions for "Mathematical Methods of Physics (Second Edition)" by J. Mathews, R. L. Walker</a></h4>
+            <p>Have LLMs rendered textbook solutions obsolete? Time will tell...</p>
+        </div>
+        <div class="project">
+            <h4><a href="https://github.com/pingpingy1/hydrogen">Hyperfocused Derivation of Hydrogen Energy Levels: From Scratch</a></h4>
+            <p>Just 5 pages from axioms to -13.6eV!</p>
+        </div>
+        <div class="project">
+            <h4><a href="https://github.com/pingpingy1/lambda_eval">Lambda AST Encoding and Evaluation</a></h4>
+            <p>In lambda calculus itself! (Exploration of Mogensen-Scott encoding)</p>
+        </div>
+        <div class="project">
+            <h4><a href="files/point_groups.html">Which crystallographic point group am I?</a></h4>
+            <p>Ever wondered that?</p>
+        </div>
+        <div class="project">
+            <h4><a href="https://github.com/pingpingy1/bernoulli_numbers">Brief Introduction to Bernoulli Numbers</a></h4>
+            <p>From summing integer powers to generating functions.</p>
+        </div>
+        <div class="project">
+            <h4><a href="https://github.com/pingpingy1/fem_study">FEM for effective-mass models</a></h4>
+            <p>Experimenting with triangulation and finite-element methods for effective-mass models</p>
+        </div>
+    </div>
 
     <footer>Have a nice day!</footer>
+
+    <script>
+        document.querySelectorAll('.projects[data-limit]').forEach(container => {
+            const limit = Number(container.dataset.limit);
+            const items = [...container.querySelectorAll('.project')];
+            if (items.length <= limit) return;
+
+            const extra = items.slice(limit);
+            let expanded = false;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'toggle-projects';
+
+            const update = () => {
+                extra.forEach(el => { el.hidden = !expanded; });
+                btn.textContent = expanded ? 'Show less' : 'See all';
+                btn.setAttribute('aria-expanded', String(expanded));
+            };
+
+            btn.addEventListener('click', () => {
+                expanded = !expanded;
+                update();
+            });
+
+            update();
+            container.after(btn);
+        });
+    </script>
 </body>
 </html>
